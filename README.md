@@ -1,4 +1,4 @@
-he full list of rules and categories.# 🌊 SeaDNA
+The full list of rules and categories.# 🌊 SeaDNA
 ### Unlocking the Secrets of Our Oceans Through Data
 
 **SeaDNA** is an ocean intelligence platform designed to make complex marine and environmental data accessible, understandable and actionable.
