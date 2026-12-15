@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 470" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="water" x2="0.74" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#092f40"/><stop offset="1" stop-color="#0d5960"/></linearGradient>
+    <linearGradient id="land" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#647968"/><stop offset="1" stop-color="#354d47"/></linearGradient>
+  </defs>
+  <style>
+    text {font-family:system-ui,sans-serif;fill:#d9eee1;text-anchor:middle}
+    .water-label {letter-spacing:6px;font-size:18px;fill:#91cfd3}
+    .land-label {letter-spacing:4px;font-size:16px}
+    .city-label {font-size:15px;font-weight:650;paint-order:stroke;stroke:#2d4540;stroke-width:4}
+    @media(max-width:500px){.city-label{font-size:20px}.water-label,.land-label{font-size:22px;letter-spacing:3px}}
+  </style>
+  <path fill="url(#water)" d="M0 0h900v470H0z"/>
+  <g stroke="#8cccce" opacity=".17" stroke-dasharray="3 5"><path d="M156.1,0V470"/><path d="M400.0,0V470"/><path d="M643.9,0V470"/><path d="M887.8,0V470"/><path d="M0,391.7H900"/><path d="M0,241.0H900"/><path d="M0,90.4H900"/></g>
+  <g stroke="#a0a388" stroke-width="1.35" fill="url(#land)">
+    <path d="M0.0,328.4L17.1,316.3L36.6,310.3L48.8,298.3L63.4,304.3L78.0,319.4L95.1,334.4L112.2,349.5L124.4,352.5L141.5,349.5L161.0,340.4L190.2,346.5L214.6,346.5L224.4,346.5L239.0,355.5L263.4,355.5L278.0,346.5L292.7,340.4L302.4,334.4L312.2,337.4L317.1,346.5L326.8,355.5L343.9,355.5L361.0,361.5L390.2,364.6L414.6,355.5L434.1,361.5L461.0,358.5L485.4,355.5L504.9,352.5L517.1,349.5L529.3,343.5L548.8,340.4L563.4,346.5L578.0,331.4L595.1,337.4L614.6,331.4L634.1,337.4L651.2,331.4L663.4,319.4L678.0,316.3L687.8,301.3L702.4,307.3L719.5,301.3L734.1,295.3L748.8,289.2L758.5,280.2L763.4,262.1L773.2,250.1L780.5,235.0L790.2,226.0L792.7,213.9L802.4,198.8L809.8,177.8L817.1,165.7L826.8,156.7L834.1,147.6L846.3,135.6L863.4,117.5L878.0,108.5L900.0,81.3L900.0,470.0L0.0,470.0Z"/>
+    <path d="M219.5,229.0L224.4,226.0L231.7,235.0L234.1,247.1L229.3,253.1L222.0,247.1Z"/>
+    <path d="M285.4,301.3L287.8,283.2L295.1,268.1L304.9,271.2L309.8,280.2L307.3,292.2L297.6,301.3Z"/>
+    <path d="M417.1,219.9L414.6,210.9L419.5,201.9L424.4,207.9L424.4,216.9Z"/>
+    <path d="M446.3,319.4L453.7,310.3L461.0,310.3L470.7,322.4L468.3,331.4L453.7,328.4Z"/>
+    <path d="M558.5,316.3L565.9,286.2L580.5,280.2L595.1,289.2L614.6,304.3L617.1,310.3L607.3,319.4L585.4,325.4L568.3,322.4Z"/>
+    <path d="M112.2,319.4L122.0,307.3L129.3,310.3L134.1,322.4L122.0,325.4Z"/>
+    <path d="M719.5,271.2L722.0,256.1L729.3,247.1L736.6,244.0L741.5,253.1L751.2,265.1L753.7,271.2L743.9,277.2L729.3,274.2Z"/>
+    <path d="M736.6,238.0L748.8,222.9L761.0,216.9L765.9,226.0L763.4,235.0L751.2,244.0Z"/>
+    <path d="M765.9,256.1L770.7,244.0L780.5,235.0L790.2,241.0L790.2,253.1L780.5,265.1Z"/>
+    <path d="M746.3,253.1L751.2,241.0L758.5,241.0L761.0,253.1L756.1,262.1Z"/>
+  </g>
+  <text class="water-label" x="392.7" y="87.4">ARABIAN GULF</text>
+  <text class="land-label" x="507.3" y="436.9">ABU DHABI EMIRATE</text>
+  <text class="city-label" x="775.6" y="319.4">Abu Dhabi</text>
+  <text class="city-label" x="504.9" y="385.6">Al Mirfa</text>
+  <text class="city-label" x="329.3" y="394.7">Ruwais</text>
+  <g transform="translate(40,36)" stroke="#a1d6d4" fill="none"><circle cx="0" cy="5" r="19" opacity=".5"/><path d="M0,-7 5,11 0,7 -5,11Z" fill="#a1d6d4"/><text x="0" y="40" stroke="none" font-size="13">N</text></g>
+</svg>
