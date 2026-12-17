@@ -2,7 +2,7 @@ const field = id=>document.getElementById(id);
 let areaPoint, areaBounds, apiToken="", pendingArea;
 const imports={survey:[],fishing:[]};
 const yearBox=field("period");
-for(let year=new Date().getFullYear()-1;year>=2013;year--) yearBox.add(new Option(year,year));
+for(let year=new Date().getFullYear();year>=2013;year--) yearBox.add(new Option(year,year));
 const methodLinks=[
   ["IUCN · Environmental DNA","https://iucn.org/resources/issues-brief/environmental-dna"],
   ["GBIF · Occurrence API","https://techdocs.gbif.org/en/openapi/v1/occurrence"],
@@ -90,7 +90,7 @@ function addLine(node,text,tag="p"){
   node.append(line);
   return line;
 }
-function showEvidence(rows){
+function showEvidence(rows){ pressureUpdate(rows);
   const obs=field("observations"),dna=field("detections"),eff=field("effort");
   for(const node of [obs,dna,eff])node.replaceChildren();
   const connected=!!(apiToken||imports.fishing.length);
@@ -115,6 +115,7 @@ function showEvidence(rows){
         a.className="text-link";a.target="_blank";a.rel="noopener";
       }
     }
+    if(fp.checked)addLine(obs,label+"OBIS · all taxa · "+(row.obis??"Checking…"));
     if(connected)addLine(eff,label+(row.effortError?row.effortError:hours===undefined?"Checking…":hours===null?"No reported cells":hours.toLocaleString("en",{maximumFractionDigits:2})+" h"));
   }
   addLine(obs,"Ray-finned fish, including any inland records. Names sampled from up to 300 records per year.","small");
@@ -148,6 +149,7 @@ async function compareArea(){
   showEvidence(rows);
   const timeout=setTimeout(()=>controller.abort(),25000);
   const jobs=rows.flatMap(row=>[
+    ...(fp.checked?[obisCount(box,row.year,controller.signal).then(n=>row.obis=n).catch(()=>row.obis="Unavailable")]:[]),
     fishRecords(box,row.year,controller.signal).then(data=>row.fish=data).catch(()=>row.fishError=true),
     annualEffort(box,row.year,controller.signal).then(value=>row.hours=value).catch(error=>row.effortError=["401","403"].includes(error.message)?"Check token permissions":"Report unavailable")
   ]);
@@ -215,3 +217,5 @@ field("forget").onclick=()=>{
   compareArea();
 };
 yearBox.onchange=field("distance").onchange=field("retry").onclick=compareArea;
+
+

@@ -1,56 +1,19 @@
-The full list of rules and categories.# 🌊 SeaDNA
-### Unlocking the Secrets of Our Oceans Through Data
+# SeaDNA thermal layer
 
-**SeaDNA** is an ocean intelligence platform designed to make complex marine and environmental data accessible, understandable and actionable.
+Open index.html and choose Marine atlas. Historical month and year are independent of the fishing comparison. The embedded copy supports file previews. Publish the contents of this folder at the site root.
 
-Developed for the **Tatweer Hackathon**, SeaDNA focuses on Abu Dhabi's marine ecosystems and aims to help ocean enthusiasts, researchers, marine technicians, businesses and conservation practitioners better understand and protect marine biodiversity.
+The bundled regional series are historical coastal proxies from SeaTemperature.info. Click the source in the badge for the corresponding monthly table. Each reference is the 2017–2023 mean for that calendar month rounded to 0.1 °C. Each monthly pair contains the observed monthly mean and its departure from that reference, in °C. Rectangles used to assign a coast are approximate. Offshore and inland selections can share the same coastal proxy.
 
-## 🌍 The Problem
+## Rebuild with Copernicus Marine
 
-Large amounts of valuable marine data are available through open-data platforms. However, this information is often fragmented across different sources, technically complex and difficult for non-specialists to interpret.
+In this folder use Python 3.11 or later and a Copernicus Marine account. Run these commands locally. Never put login details in site files.
 
-This creates a gap between the availability of marine data and its practical use in protecting our oceans.
+    python -m pip install copernicusmarine numpy
+    copernicusmarine login
+    python refresh_sst.py
 
-## 💡 Our Solution
+The script replaces the JSON and embedded copy only after validating both regions. It uses daily OSTIA foundation SST from SST_GLO_SST_L4_REP_OBSERVATIONS_010_011, cosine-latitude weighted over valid water cells, then averages days equally per month. See refresh_sst.py for the two extraction rectangles. The script requires network access. The shipped data have not undergone this replacement.
 
-SeaDNA brings marine datasets together in one accessible platform, transforming scientific information into interactive visualisations and understandable insights.
+## Interpretation
 
-Our goal is to make marine intelligence accessible to everyone, not just marine scientists and data specialists.
-
-## 🐠 Key Features
-
-- **Interactive Ocean Map:** Explore Abu Dhabi's marine environments and habitats.
-- **Marine Biodiversity Explorer:** Discover marine species and recorded observations.
-- **Ecosystem Intelligence:** Understand mangroves, seagrass meadows, coral reefs and protected marine areas.
-- **AI Ocean Assistant:** Translate complex environmental information into simple explanations and potential conservation actions.
-
-## 📍 Initial Focus: Abu Dhabi, UAE
-
-SeaDNA begins with Abu Dhabi as its pilot region, focusing on its unique Arabian Gulf ecosystems.
-
-Potential areas of exploration include:
-- Mangrove ecosystems
-- Seagrass meadows
-- Coral reefs
-- Marine protected areas
-- Marine biodiversity
-
-## 🔬 Data Sources
-
-We aim to integrate open and authoritative datasets from:
-
-- Abu Dhabi Spatial Data Infrastructure
-- Environment Agency – Abu Dhabi (EAD)
-- GBIF (Global Biodiversity Information Facility)
-- EMODnet
-- Global Fishing Watch
-
-## 🎯 Our Mission
-
-To bridge the gap between marine data and real-world action by empowering people with the knowledge and tools to understand, monitor and protect marine ecosystems.
-
-**Making ocean data understandable, so we can make ocean protection possible.**
-
----
-
-*SeaDNA — Tatweer Hackathon Project | Abu Dhabi, UAE*
+SeaDNA compares monthly SST with the maximum of the 12 reference means. The three labels are a screening heuristic. Short-term heatwaves, depth, local acclimatization and accumulated degree heating weeks are unresolved. OBIS results describe historical records in the selected square across years. The screening groups are illustrative and are not a complete vulnerability assessment.

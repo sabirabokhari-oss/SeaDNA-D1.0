@@ -11,7 +11,7 @@
   <script src="guide.js" defer></script>
   <script src="app.js" defer></script>
   <script src="evidence.js" defer></script>
-  <script src="atlas.js" defer></script>
+  <script src="pressure.js" defer></script><script id="sstBackup" type="application/json">{"source":"SeaTemperature.info","baseline":"2017–2023","years":[2024,2025],"regions":[{"id":"abu-dhabi","name":"Abu Dhabi","base":[21.4,21,23,26,29.3,32.5,33.8,34.4,33.5,31.5,27.9,24.2],"years":[[[22.7,1.3],[21.5,0.5],[22.9,-0.1],[25.8,-0.2],[29.8,0.5],[33.3,0.8],[34.7,0.9],[34.7,0.3],[34.1,0.6],[31.9,0.4],[28.7,0.8],[23.5,-0.7]],[[20.9,-0.5],[21,0],[22.8,-0.2],[26.8,0.8],[30.5,1.2],[32.1,-0.4],[33.5,-0.3],[34.4,0],[33.9,0.4],[31.4,-0.1],[27.7,-0.2],[24.3,0.1]]]},{"id":"fujairah","name":"Fujairah · East Coast","base":[23.8,23.3,24.4,27.1,30,32.8,32.6,32.1,31.5,30.6,27.9,25.5],"years":[[[24.7,0.9],[24,0.7],[24.4,0],[26.5,-0.6],[30.7,0.7],[33.8,1],[33.9,1.3],[32,-0.1],[31.6,0.1],[30.9,0.3],[29.3,1.4],[26,0.5]],[[24,0.2],[23.5,0.2],[24.4,0],[28.2,1.1],[31,1],[33,0.2],[32,-0.6],[31.5,-0.6],[30.8,-0.7],[30.5,-0.1],[28.3,0.4],[26.1,0.6]]]}]}</script><script src="thermal.js" defer></script><script src="atlas.js" defer></script>
   <script src="assistant.js" defer></script>
   <script src="ocean.js" defer></script>
 </head>
@@ -44,8 +44,8 @@
   <div class="atlas-head"><h2 id="map-heading">Marine atlas</h2>
   <div id="scope"><button data-scope="ad">Abu Dhabi</button><button data-scope="uae">United Arab Emirates</button></div></div>
   <div class="atlas-grid">
-    <aside class="controls"><div class="bar"><strong>Map layers</strong><button id="clear">Clear all</button></div>
-    <div id="switches"></div>
+    <aside class="controls"><div class="bar"><strong>Map layers</strong><button id="clear">Clear habitats</button></div>
+    <label style="--tone:#ffd07c"><input type="checkbox" id="pressure">Fishing Pressure Intelligence</label><div id="switches"></div>
     <p class="muted">Each site appears once if it matches any active layer. Marine habitats includes all Abu Dhabi sites.</p>
     <label><input id="live" type="checkbox" checked> Load SDI boundaries</label>
     <div id="layer-report"></div><p id="network" role="status"></p></aside>
@@ -55,8 +55,29 @@
     <div class="zoom"><button aria-label="Zoom in" id="plus">+</button><button aria-label="Zoom out" id="minus">−</button><button id="fit">Reset</button></div>
     <span id="scale-bar"></span><small id="credit"></small></div>
     <div class="bar"><strong id="map-count" role="status"></strong><span>Click to inspect · Drag to pan · Scroll or pinch to zoom</span></div>
-    <div id="map-sites"></div></div>
-    <article id="map-detail" aria-live="polite"></article>
+    <section id="fpPanel" hidden>
+<strong id="fpLegend"></strong>
+<div id="fpSamples"></div>
+<div id="fpScale" hidden><b style="color:#c8dcde">● 0</b> <b style="color:#ffdc83">● &gt;0 to &lt;1</b> <b style="color:#ff905c">● 1 to &lt;10</b> <b style="color:#fa4672">● 10+ h</b> · Dots show imported location totals. Shading shows the selected square total.</div>
+<button id="fpConnect">Connect GFW or load CSV</button>
+<details><summary>Coverage &amp; fisheries context</summary>
+<p>Global Fishing Watch · UAE EEZ · 186.64 apparent fishing hours across 61,165 km² in the three months from 11 September 2026. Diamonds mark examples read from the change map against July 2012. They carry no individual totals or rankings. Small boats may be missed. Blank areas have unknown effort.</p>
+<p>Choose a marker to check loaded Abu Dhabi SDI protected areas, seagrass and reefs at its centre. Zoom in and select again after boundaries load. Compare GBIF fish and OBIS all-taxa records below. The sources can share records, so counts are separate. Occurrence counts depend on sampling. A spatial match alone cannot establish illegal fishing or ecological damage.</p>
+<p>Abu Dhabi commercial effort · approximately 35,500 fishing days in 2016 and 12,800 in 2024, estimated from <a href="https://ead.gov.ae/-/media/Project/EAD/EAD/Documents/The-Status-of-Abu-Dhabi-Fisheries-and-Aquaculture-2025---ENG.pdf#page=10" target="_blank" rel="noopener">EAD Figure 4</a>. UAE sustainable catch index · 8.4% baseline in 2017, 70% target for 2030 (<a href="https://www.moccae.gov.ae/assets/download/749e9268/UAE%20National%20Framework%20Statement%20for%20Sustainable%20Fisheries%20%282019-2030%29%20English.pdf.aspx" target="_blank" rel="noopener">national framework</a>). These regional indicators do not measure local fishing hours.</p>
+External maps · <a href="https://allencoralatlas.org/atlas/" target="_blank" rel="noopener">Allen Coral Atlas</a> · <a href="https://obis.org/" target="_blank" rel="noopener">OBIS</a>
+</details></section>
+<div id="map-sites"></div></div>
+    <div id="inspection"><article id="map-detail" aria-live="polite"></article><section id="thermal" hidden>
+<header>Thermal stress</header>
+<div id="tempReading" aria-live="polite"></div>
+<div id="heatControls"><label>Historical month <select id="sstYear"></select></label><div id="heatMonths"></div></div>
+<h4 id="heatBox"></h4><div id="sensitive"></div><p id="heatContext"></p>
+<details><summary>How to read this gauge</summary>
+<p>These are coastal reference values for broad map areas, including some land. They do not measure conditions at the pin. The signed difference compares the selected month with its historical average.</p>
+<p>SeaDNA uses the warmest monthly average in the reference period. Above that peak is Watch. At least 1°C above it is Bleaching Alert. This monthly screen cannot confirm bleaching or replace <a href="https://coralreefwatch.noaa.gov/product/5km/index_5km_baa-max-7d.php" target="_blank" rel="noopener">NOAA daily heat stress monitoring</a>.</p>
+<p>The species check samples up to 100 <a href="https://obis.org/area/246" target="_blank" rel="noopener">OBIS</a> records per group across all years and shows up to five names per group. Habitat associations are separate from recorded sightings. Missing records do not imply absence.</p></details>
+</section>
+</div>
   </div>
   <section id="evidence" aria-labelledby="area-title">
   <div class="bar"><div><p class="eyebrow">Fishing &amp; biodiversity</p><h3 id="area-title">Select a point on the map</h3></div>
@@ -66,7 +87,7 @@
   </div>
   <p id="where"></p>
   <div class="metrics">
-    <article><h4>Fish records · GBIF</h4><div id="observations"></div></article>
+    <article><h4>Observations · GBIF &amp; OBIS</h4><div id="observations"></div></article>
     <article><h4>Environmental DNA</h4><div id="detections"></div></article>
     <article><h4>Apparent fishing · GFW</h4><div id="effort"></div></article>
   </div>
@@ -76,7 +97,7 @@
     <input type="password" autocomplete="off" id="gfw-key" aria-label="Global Fishing Watch token" placeholder="API token"><button id="connect">Connect</button> <button id="forget">Disconnect</button>
     <p>Or load local CSV files with decimal degrees and dates in YYYY-MM-DD format. Use one row per positive eDNA detection or non-overlapping fishing effort record. Files stay in this tab. Fishing imports replace API estimates and use grid cell centres.</p>
     <label>eDNA survey · date,lat,lon,species <input type="file" accept=".csv" id="survey"></label>
-    <label>GFW effort · date,lat,lon,fishing_hours <input type="file" accept=".csv" id="fishing"></label>
+    <label>GFW effort · YYYY-MM-DD dates · date,lat,lon,fishing_hours <input type="file" accept=".csv" id="fishing"></label>
     <button id="remove-files">Clear imports</button> <span role="status" id="file-status"></span>
   </details>
   <p class="muted">Annual overlap can guide field surveys. Record counts depend on sampling effort. DNA can drift, and AIS misses many small boats. Assessing ecological impact requires comparable surveys, reference areas and environmental controls. <a href="#sources" class="text-link">Methods and sources</a></p>
@@ -136,3 +157,6 @@
   </dialog>
 </body>
 </html>
+
+
+
