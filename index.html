@@ -11,7 +11,7 @@
   <script src="guide.js" defer></script>
   <script src="app.js" defer></script>
   <script src="evidence.js" defer></script>
-  <script src="pressure.js" defer></script><script id="sstBackup" type="application/json">{"source":"SeaTemperature.info","baseline":"2017–2023","years":[2024,2025],"regions":[{"id":"abu-dhabi","name":"Abu Dhabi","base":[21.4,21,23,26,29.3,32.5,33.8,34.4,33.5,31.5,27.9,24.2],"years":[[[22.7,1.3],[21.5,0.5],[22.9,-0.1],[25.8,-0.2],[29.8,0.5],[33.3,0.8],[34.7,0.9],[34.7,0.3],[34.1,0.6],[31.9,0.4],[28.7,0.8],[23.5,-0.7]],[[20.9,-0.5],[21,0],[22.8,-0.2],[26.8,0.8],[30.5,1.2],[32.1,-0.4],[33.5,-0.3],[34.4,0],[33.9,0.4],[31.4,-0.1],[27.7,-0.2],[24.3,0.1]]]},{"id":"fujairah","name":"Fujairah · East Coast","base":[23.8,23.3,24.4,27.1,30,32.8,32.6,32.1,31.5,30.6,27.9,25.5],"years":[[[24.7,0.9],[24,0.7],[24.4,0],[26.5,-0.6],[30.7,0.7],[33.8,1],[33.9,1.3],[32,-0.1],[31.6,0.1],[30.9,0.3],[29.3,1.4],[26,0.5]],[[24,0.2],[23.5,0.2],[24.4,0],[28.2,1.1],[31,1],[33,0.2],[32,-0.6],[31.5,-0.6],[30.8,-0.7],[30.5,-0.1],[28.3,0.4],[26.1,0.6]]]}]}</script><script src="thermal.js" defer></script><script src="atlas.js" defer></script>
+  <script src="pressure.js" defer></script><script src="atlas.js" defer></script>
   <script src="assistant.js" defer></script>
   <script src="ocean.js" defer></script>
 </head>
@@ -67,17 +67,7 @@
 External maps · <a href="https://allencoralatlas.org/atlas/" target="_blank" rel="noopener">Allen Coral Atlas</a> · <a href="https://obis.org/" target="_blank" rel="noopener">OBIS</a>
 </details></section>
 <div id="map-sites"></div></div>
-    <div id="inspection"><article id="map-detail" aria-live="polite"></article><section id="thermal" hidden>
-<header>Thermal stress</header>
-<div id="tempReading" aria-live="polite"></div>
-<div id="heatControls"><label>Historical month <select id="sstYear"></select></label><div id="heatMonths"></div></div>
-<h4 id="heatBox"></h4><div id="sensitive"></div><p id="heatContext"></p>
-<details><summary>How to read this gauge</summary>
-<p>These are coastal reference values for broad map areas, including some land. They do not measure conditions at the pin. The signed difference compares the selected month with its historical average.</p>
-<p>SeaDNA uses the warmest monthly average in the reference period. Above that peak is Watch. At least 1°C above it is Bleaching Alert. This monthly screen cannot confirm bleaching or replace <a href="https://coralreefwatch.noaa.gov/product/5km/index_5km_baa-max-7d.php" target="_blank" rel="noopener">NOAA daily heat stress monitoring</a>.</p>
-<p>The species check samples up to 100 <a href="https://obis.org/area/246" target="_blank" rel="noopener">OBIS</a> records per group across all years and shows up to five names per group. Habitat associations are separate from recorded sightings. Missing records do not imply absence.</p></details>
-</section>
-</div>
+    <article id="map-detail" aria-live="polite"></article>
   </div>
   <section id="evidence" aria-labelledby="area-title">
   <div class="bar"><div><p class="eyebrow">Fishing &amp; biodiversity</p><h3 id="area-title">Select a point on the map</h3></div>
@@ -157,6 +147,5 @@ External maps · <a href="https://allencoralatlas.org/atlas/" target="_blank" re
   </dialog>
 </body>
 </html>
-
 
 
