@@ -359,3 +359,21 @@ nav{flex-wrap:wrap}
 #fpPanel a{color:#80efdb;text-decoration:underline}
 #fpPanel summary{cursor:pointer;color:#91e5dc;margin-top:6px}
 #fpScale b{white-space:nowrap;margin-right:6px}
+#inspection{align-self:start;overflow-wrap:anywhere}
+#thermal{padding:16px;border-top:1px solid var(--line);font-size:14px;line-height:1.5;color:#d4e6e6}
+#thermal header,#thermal h4{font-weight:600;color:white;margin:0 0 8px}
+#thermal header{font-size:18px}
+#thermal strong{font-size:28px;color:white;margin-right:6px}
+#thermal small{color:#b2cfd1;font-size:12px}
+#thermal a,#thermal summary{color:#85ead4;cursor:pointer}
+#heatControls{margin:14px 0}
+#heatMonths{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:8px}
+#heatMonths button{font-size:12px;padding:7px 0;min-width:0;border-radius:8px}
+#heatMonths button[aria-pressed=true]{background:#8debdc;color:#052a30}
+.heatRow{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.heatRow b{border-radius:14px;padding:3px 9px;color:#082630}
+.heatMeter{display:flex;gap:4px;margin:12px 0 6px}
+.heatMeter i{height:5px;border-radius:10px;flex:1}
+@media(max-width:1080px){#inspection{grid-column:1/-1;width:100%}}
+@media(min-width:760px) and (max-width:1080px){#inspection{display:grid;grid-template-columns:1fr 1fr}}
+@media(max-width:759px){#heatMonths button{min-height:40px}}

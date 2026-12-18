@@ -48,10 +48,10 @@ function inspectSite(site) {
   selected=site;
   for(const button of atlas.querySelectorAll("[data-site]")) button.setAttribute("aria-pressed",String(button.dataset.site===site?.id));
   if(!site) {
-    detail.innerHTML="<h3>Choose a layer</h3><p>Switch on one or more habitats to see matching sites.</p>";
+    one("#thermal").hidden=true;detail.innerHTML="<h3>Choose a layer</h3><p>Switch on one or more habitats to see matching sites.</p>";
     return;
   }
-  detail.innerHTML=`<p class="eyebrow">Site guide</p><h3>${site.name}</h3><p class="muted">${site.location}</p>
+  inspectHeat(site.lon,site.lat,site.layers);detail.innerHTML=`<p class="eyebrow">Site guide</p><h3>${site.name}</h3><p class="muted">${site.location}</p>
   <div class="tags">${site.layers.map(id=>'<span>'+layerName(id)+'</span>').join("")}</div>
   <p>${site.about}</p><p class="muted">${site.lat.toFixed(3)}° N · ${site.lon.toFixed(3)}° E</p>
   <div class="links">${site.refs.map(link).join("")}</div>`;
@@ -273,7 +273,7 @@ function selectPixel(x,y){
   const sample=snapPressure(x,y);if(sample)[x,y]=project([sample.lon,sample.lat]);const lon=centerX+(x-width/2)/scale;
   const lat=inverseMercator(centerY-(y-height/2)/scale);
   chooseArea(lon,lat);
-  const hits=[];
+  const hits=[],heatLayers=[];
   for(const layer of overlays){
     for(const feature of layer.features){
       const shape=feature.geometry;
@@ -283,14 +283,14 @@ function selectPixel(x,y){
         polygon.forEach(trace);
         return ctx.isPointInPath(x*canvas.width/width,y*canvas.height/height,"evenodd");
       });
-      if(inside){
+      if(inside){heatLayers.push(layer.id);
         const attrs=feature.properties||{};
         const label=attrs.NAME_EN||attrs.HABITATTYPE||attrs.HabitatType;
         hits.push(layer.name+(label&&label!==layer.name?" · "+label:""));
       }
     }
   }
-  detail.replaceChildren();
+  inspectHeat(lon,lat,heatLayers);detail.replaceChildren();
   addLine(detail,sample?(sample.name||sample.hours.toFixed(2)+" h · "+yearBox.value):"Selected point","h3");if(sample?.name)addLine(detail,"Approximate GFW sample · Sep–Dec 2026");
   addLine(detail,lat.toFixed(4)+"° N · "+lon.toFixed(4)+"° E");
   addLine(detail,hits.length?"SDI polygons at this point":"No match in the currently loaded polygons.");
@@ -392,4 +392,5 @@ function changeSection(){
  };
 }
 route();
+
 
